@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>User Manager</h1>
+      <p>Interacting with the Users REST API</p>
+    </header>
+
+    <main>
+      <!-- Form -->
+      <section class="card form-section">
+        <h2 id="form-title">Add User</h2>
+        <form id="user-form">
+          <input type="hidden" id="edit-id" />
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Full Name" required />
+            <input type="email" id="email" placeholder="Email Address" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="submit-btn">Add User</button>
+            <button type="button" id="cancel-btn" class="secondary hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Status message -->
+      <div id="status" class="status hidden"></div>
+
+      <!-- Users list -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Users <span id="user-count" class="badge">0</span></h2>
+          <button id="refresh-btn" class="icon-btn" title="Refresh">↻</button>
+        </div>
+        <div id="user-list" class="user-grid">
+          <p class="empty-msg">No users yet. Add one above!</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
